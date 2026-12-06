@@ -79,6 +79,14 @@ export default function Navbar() {
     setHamburgerHovered(false);
   };
 
+  const handleLanguageChange = (lang) => {
+  setLanguage(lang);
+  localStorage.setItem("uttara-language", lang);
+  window.dispatchEvent(
+    new CustomEvent("uttara-language-change", { detail: lang })
+  );
+};
+
   return (
     <header className="fixed top-0 left-0 z-50 w-full cursor-default">
       <div
@@ -98,8 +106,8 @@ export default function Navbar() {
             <Image
               src={
                 theme === "dark"
-                  ? "/uttara-sign-logo-dark.webp"
-                  : "/uttara-sign-logo-light.webp"
+                  ? "/uttara-sign-logo-dark-hd.webp"
+                  : "/uttara-sign-logo-light-hd.webp"
               }
               alt="Uttara Sign"
               width={141}
@@ -221,7 +229,7 @@ export default function Navbar() {
                 <button
                   key={lang}
                   type="button"
-                  onClick={() => setLanguage(lang)}
+                  onClick={() => handleLanguageChange(lang)}
                   className={`btn btn-sm join-item cursor-pointer border transition-all duration-200 hover:-translate-y-[1px] active:scale-95 ${
                     language === lang
                       ? "border-[#E63946] bg-[#E63946] text-white hover:bg-[#E63946]/90"
@@ -467,7 +475,7 @@ export default function Navbar() {
                     <button
                       key={lang}
                       type="button"
-                      onClick={() => setLanguage(lang)}
+                      onClick={() => handleLanguageChange(lang)}
                       className={`btn btn-sm join-item cursor-pointer border transition-all duration-200 hover:-translate-y-[1px] active:scale-95 ${
                         language === lang
                           ? "border-[#E63946] bg-[#E63946] text-white hover:bg-[#E63946]/90"
