@@ -3,6 +3,15 @@ const nextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "imglink.cc",
+        pathname: "/cdn/**",
+      },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

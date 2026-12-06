@@ -1,26 +1,48 @@
-@import "tailwindcss";
 
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Light Theme */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #f5f5f5;
+  --foreground: #1d1d1d;
+  --muted: #757575;
+  --border: #e8e8e8;
+  --brand: #e63946;
+  --nav-bg: rgba(255, 255, 255, 0.92);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Dark Theme */
+.dark {
+  --background: #121212;
+  --surface: #1d1d1d;
+  --foreground: #ffffff;
+  --muted: #a3a3a3;
+  --border: #333333;
+  --brand: #e63946;
+  --nav-bg: rgba(18, 18, 18, 0.92);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
+::selection {
+  background: #e63946;
+  color: #ffffff;
 }
