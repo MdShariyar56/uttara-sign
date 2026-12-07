@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -25,6 +26,7 @@ const content = {
     ourServices: "Our Services",
     viewAll: "View All",
     allServices: "All Services",
+    faq: "FAQ",
     getQuote: "Get a Quote",
     whatsapp: "WhatsApp",
     toggleTheme: "Toggle dark and light mode",
@@ -38,7 +40,7 @@ const content = {
       { name: "Contact", href: "/contact" },
     ],
     servicesList: [
-      { name: "3D Channel Letters", slug: "3d-channel-letters" },
+      { name: "3D Channel Letters", slug: "3d-channel-letter-signs" },
       { name: "LED Signage", slug: "led-signage" },
       { name: "Acrylic Signage", slug: "acrylic-signage" },
       { name: "Stainless Steel Letters", slug: "stainless-steel-letters" },
@@ -52,12 +54,14 @@ const content = {
       { name: "Pylon & Outdoor Signs", slug: "pylon-outdoor-signs" },
     ],
   },
+
   বাংলা: {
     home: "হোম",
     services: "সেবাসমূহ",
     ourServices: "আমাদের সেবাসমূহ",
     viewAll: "সব দেখুন",
     allServices: "সব সেবা",
+    faq: "সাধারণ জিজ্ঞাসা",
     getQuote: "কোটেশন নিন",
     whatsapp: "হোয়াটসঅ্যাপ",
     toggleTheme: "ডার্ক ও লাইট মোড পরিবর্তন করুন",
@@ -71,7 +75,7 @@ const content = {
       { name: "যোগাযোগ", href: "/contact" },
     ],
     servicesList: [
-      { name: "থ্রিডি চ্যানেল লেটারস", slug: "3d-channel-letters" },
+      { name: "থ্রিডি চ্যানেল লেটারস", slug: "3d-channel-letter-signs" },
       { name: "এলইডি সাইনেজ", slug: "led-signage" },
       { name: "অ্যাক্রিলিক সাইনেজ", slug: "acrylic-signage" },
       {
@@ -98,6 +102,7 @@ function readSavedLanguage() {
 
   try {
     const fromStorage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+
     if (fromStorage === "EN" || fromStorage === "বাংলা") {
       return fromStorage;
     }
@@ -109,8 +114,10 @@ function readSavedLanguage() {
     const match = document.cookie
       .split("; ")
       .find((row) => row.startsWith(`${LANGUAGE_STORAGE_KEY}=`));
+
     if (match) {
       const value = decodeURIComponent(match.split("=")[1]);
+
       if (value === "EN" || value === "বাংলা") {
         return value;
       }
@@ -132,7 +139,8 @@ function persistLanguage(lang) {
   }
 
   try {
-    const maxAge = 60 * 60 * 24 * 365; // 1 year
+    const maxAge = 60 * 60 * 24 * 365;
+
     document.cookie = `${LANGUAGE_STORAGE_KEY}=${encodeURIComponent(
       lang
     )}; path=/; max-age=${maxAge}; SameSite=Lax`;
@@ -143,6 +151,7 @@ function persistLanguage(lang) {
 
 export default function Navbar() {
   const pathname = usePathname();
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -161,6 +170,7 @@ export default function Navbar() {
         : "light");
 
     setTheme(initialTheme);
+
     document.documentElement.classList.toggle(
       "dark",
       initialTheme === "dark"
@@ -168,14 +178,19 @@ export default function Navbar() {
 
     const savedLang = readSavedLanguage();
     const resolvedLang = savedLang || "EN";
+
     setLanguage(resolvedLang);
     persistLanguage(resolvedLang);
+
     window.dispatchEvent(
-      new CustomEvent("uttara-language-change", { detail: resolvedLang })
+      new CustomEvent("uttara-language-change", {
+        detail: resolvedLang,
+      })
     );
 
     const handleExternalLangChange = (event) => {
       const nextLang = event?.detail;
+
       if (nextLang === "EN" || nextLang === "বাংলা") {
         setLanguage(nextLang);
         persistLanguage(nextLang);
@@ -188,17 +203,28 @@ export default function Navbar() {
         (event.newValue === "EN" || event.newValue === "বাংলা")
       ) {
         setLanguage(event.newValue);
+
         window.dispatchEvent(
-          new CustomEvent("uttara-language-change", { detail: event.newValue })
+          new CustomEvent("uttara-language-change", {
+            detail: event.newValue,
+          })
         );
       }
     };
 
-    window.addEventListener("uttara-language-change", handleExternalLangChange);
+    window.addEventListener(
+      "uttara-language-change",
+      handleExternalLangChange
+    );
+
     window.addEventListener("storage", handleStorageChange);
 
     return () => {
-      window.removeEventListener("uttara-language-change", handleExternalLangChange);
+      window.removeEventListener(
+        "uttara-language-change",
+        handleExternalLangChange
+      );
+
       window.removeEventListener("storage", handleStorageChange);
     };
   }, []);
@@ -227,22 +253,29 @@ export default function Navbar() {
 
   const handleGoHome = (e) => {
     closeMobileMenu();
+
     if (pathname === "/") {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
     }
   };
 
   const handleLanguageChange = (lang) => {
     setLanguage(lang);
     persistLanguage(lang);
+
     window.dispatchEvent(
-      new CustomEvent("uttara-language-change", { detail: lang })
+      new CustomEvent("uttara-language-change", {
+        detail: lang,
+      })
     );
   };
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full cursor-default">
+    <header className="fixed left-0 top-0 z-50 w-full cursor-default">
       <div
         className="border-b backdrop-blur-xl"
         style={{
@@ -283,7 +316,7 @@ export default function Navbar() {
               {t.home}
             </Link>
 
-            {/* Services Dropdown (No hover gap) */}
+            {/* Services Dropdown */}
             <div
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
@@ -297,6 +330,7 @@ export default function Navbar() {
                 aria-expanded={servicesOpen}
               >
                 <span>{t.services}</span>
+
                 <ChevronDown
                   size={15}
                   className={`transition-transform duration-300 ease-out ${
@@ -311,7 +345,10 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{
+                      duration: 0.2,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     className="absolute left-1/2 top-full w-[310px] -translate-x-1/2 pt-2.5"
                   >
                     <div
@@ -352,6 +389,7 @@ export default function Navbar() {
                             style={{ color: "var(--foreground)" }}
                           >
                             <span>{service.name}</span>
+
                             <ArrowUpRight
                               size={14}
                               className="-translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
@@ -365,6 +403,7 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
+            {/* Other Navigation Links */}
             {t.navigation.slice(1).map((item) => (
               <Link
                 key={item.href}
@@ -375,6 +414,15 @@ export default function Navbar() {
                 {item.name}
               </Link>
             ))}
+
+            {/* FAQ */}
+            <Link
+              href="/faq"
+              className="cursor-pointer rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#E63946]/10 hover:text-[#E63946]"
+              style={{ color: "var(--foreground)" }}
+            >
+              {t.faq}
+            </Link>
           </div>
 
           {/* Right Actions */}
@@ -443,6 +491,7 @@ export default function Navbar() {
               className="group flex cursor-pointer items-center gap-2 rounded-md bg-[#E63946] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-[1px] hover:bg-[#c92e3a] hover:shadow-lg hover:shadow-[#E63946]/20 active:scale-[0.98]"
             >
               <span>{t.getQuote}</span>
+
               <ArrowUpRight
                 size={16}
                 className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -465,7 +514,7 @@ export default function Navbar() {
               {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
             </button>
 
-            {/* Hamburger Button: Icon swaps smoothly on hover & returns on leave */}
+            {/* Hamburger Button */}
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -524,7 +573,10 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.28,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="overflow-hidden border-b shadow-xl lg:hidden"
             style={{
               background: "var(--background)",
@@ -541,7 +593,7 @@ export default function Navbar() {
                 {t.home}
               </Link>
 
-              {/* Responsive Services Dropdown: Opens on hover or click, closes when hover leaves */}
+              {/* Mobile Services Dropdown */}
               <div
                 onMouseEnter={() => setMobileServicesOpen(true)}
                 onMouseLeave={() => setMobileServicesOpen(false)}
@@ -554,10 +606,13 @@ export default function Navbar() {
                   style={{ color: "var(--foreground)" }}
                 >
                   <span>{t.services}</span>
+
                   <ChevronDown
                     size={17}
                     className={`transition-transform duration-300 ease-out ${
-                      mobileServicesOpen ? "rotate-180 text-[#E63946]" : ""
+                      mobileServicesOpen
+                        ? "rotate-180 text-[#E63946]"
+                        : ""
                     }`}
                   />
                 </button>
@@ -568,7 +623,10 @@ export default function Navbar() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{
+                        duration: 0.24,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       className="overflow-hidden"
                     >
                       <div
@@ -596,6 +654,7 @@ export default function Navbar() {
                             style={{ color: "var(--foreground)" }}
                           >
                             <span>{service.name}</span>
+
                             <ArrowUpRight
                               size={14}
                               className="opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
@@ -608,6 +667,7 @@ export default function Navbar() {
                 </AnimatePresence>
               </div>
 
+              {/* Other Mobile Navigation Links */}
               {t.navigation.slice(1).map((item) => (
                 <Link
                   key={item.href}
@@ -620,12 +680,23 @@ export default function Navbar() {
                 </Link>
               ))}
 
+              {/* Mobile FAQ */}
+              <Link
+                href="/faq"
+                onClick={closeMobileMenu}
+                className="block cursor-pointer rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-200 hover:translate-x-1 hover:bg-[#E63946]/10 hover:text-[#E63946]"
+                style={{ color: "var(--foreground)" }}
+              >
+                {t.faq}
+              </Link>
+
               <div
                 className="my-3 border-t"
                 style={{ borderColor: "var(--border)" }}
               />
 
               <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2">
+                {/* Mobile Language */}
                 <div className="join">
                   {["EN", "বাংলা"].map((lang) => (
                     <button
@@ -644,6 +715,7 @@ export default function Navbar() {
                   ))}
                 </div>
 
+                {/* Mobile WhatsApp */}
                 <a
                   href="https://wa.me/8801781681828"
                   target="_blank"
@@ -655,6 +727,7 @@ export default function Navbar() {
                 </a>
               </div>
 
+              {/* Mobile Quote CTA */}
               <Link
                 href="/get-a-quote"
                 onClick={closeMobileMenu}

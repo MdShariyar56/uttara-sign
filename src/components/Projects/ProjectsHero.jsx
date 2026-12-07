@@ -98,14 +98,14 @@ export default function ProjectsHero() {
         >
           <Link
             href="/"
-            className="transition-colors hover:text-[var(--brand)]"
+            className="transition-colors hover:text-[#E63946]"
           >
             {t.breadcrumbHome}
           </Link>
 
           <span>/</span>
 
-          <span className="font-semibold text-[var(--foreground)]">
+          <span className="font-semibold text-[#E63946]">
             {t.breadcrumbCurrent}
           </span>
         </motion.div>

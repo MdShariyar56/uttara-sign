@@ -152,7 +152,7 @@ export default function FeaturedProject() {
           {/* Project Image */}
           <div className="relative min-h-[300px] overflow-hidden bg-black/5 sm:min-h-[450px] lg:min-h-[540px]">
             <SpotlightImage
-              src="/images/projects/featured-project.jpg"
+              src="https://imglink.cc/cdn/A1KzN23vY2.jpg"
               alt={t.imageAlt}
             />
 

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -35,7 +36,7 @@ const content = {
           "Eye-catching illuminated signage that helps your business stand out during the day and night.",
         image: "https://imglink.cc/cdn/aAB2qKentF.jpg",
         tag: "Illuminated Signage",
-        href: "/services/led-illuminated-signs",
+        href: "/services/led-signage",
       },
       {
         number: "03",
@@ -44,7 +45,7 @@ const content = {
           "Functional and attractive signage solutions for storefronts, offices, and commercial spaces.",
         image: "https://imglink.cc/cdn/2Utpe6v_fA.jpg",
         tag: "Commercial Signage",
-        href: "/services/indoor-outdoor-signs",
+        href: "/services/shopfront-signage",
       },
       {
         number: "04",
@@ -53,7 +54,7 @@ const content = {
           "Modern acrylic and glass signage with clean finishes for a refined brand presentation.",
         image: "https://imglink.cc/cdn/CRSfAv0mBE.jpg",
         tag: "Premium Finishing",
-        href: "/services/acrylic-glass-signs",
+        href: "/services/acrylic-signage",
       },
       {
         number: "05",
@@ -62,7 +63,7 @@ const content = {
           "Creative printed graphics and visual displays for promotions, branding, and business communication.",
         image: "https://imglink.cc/cdn/5aNKZbEzBS.jpg",
         tag: "Print Solutions",
-        href: "/services/digital-printing",
+        href: "/services/digital-printing-banners",
       },
       {
         number: "06",
@@ -71,10 +72,11 @@ const content = {
           "Made-to-order signage designed around your unique space, requirements, and brand identity.",
         image: "https://imglink.cc/cdn/3hhbD97k4E.jpg",
         tag: "Made For Your Brand",
-        href: "/services/custom-signage",
+        href: "/services/pylon-outdoor-signs",
       },
     ],
   },
+
   বাংলা: {
     eyebrow: "আমাদের সেবাসমূহ",
     headingLine1: "আমাদের সাইনেজ",
@@ -101,7 +103,7 @@ const content = {
           "চোখধাঁধানো আলোকিত সাইনেজ, যা দিন ও রাত—উভয় সময়েই আপনার ব্যবসাকে আলাদাভাবে ফুটিয়ে তোলে।",
         image: "https://imglink.cc/cdn/aAB2qKentF.jpg",
         tag: "ইলুমিনেটেড সাইনেজ",
-        href: "/services/led-illuminated-signs",
+        href: "/services/led-signage",
       },
       {
         number: "০৩",
@@ -110,7 +112,7 @@ const content = {
           "শপফ্রন্ট, অফিস ও বাণিজ্যিক স্থানের জন্য কার্যকর এবং দৃষ্টিনন্দন সাইনেজ সলিউশন।",
         image: "https://imglink.cc/cdn/2Utpe6v_fA.jpg",
         tag: "কমার্শিয়াল সাইনেজ",
-        href: "/services/indoor-outdoor-signs",
+        href: "/services/shopfront-signage",
       },
       {
         number: "০৪",
@@ -119,7 +121,7 @@ const content = {
           "মার্জিত ব্র্যান্ড উপস্থাপনার জন্য নিখুঁত ফিনিশিংযুক্ত আধুনিক অ্যাক্রিলিক ও গ্লাস সাইনেজ।",
         image: "https://imglink.cc/cdn/CRSfAv0mBE.jpg",
         tag: "প্রিমিয়াম ফিনিশিং",
-        href: "/services/acrylic-glass-signs",
+        href: "/services/acrylic-signage",
       },
       {
         number: "০৫",
@@ -128,7 +130,7 @@ const content = {
           "প্রমোশন, ব্র্যান্ডিং ও ব্যবসায়িক যোগাযোগের জন্য সৃজনশীল প্রিন্টেড গ্রাফিক্স ও ভিজ্যুয়াল ডিসপ্লে।",
         image: "https://imglink.cc/cdn/5aNKZbEzBS.jpg",
         tag: "প্রিন্ট সলিউশন",
-        href: "/services/digital-printing",
+        href: "/services/digital-printing-banners",
       },
       {
         number: "০৬",
@@ -137,7 +139,7 @@ const content = {
           "আপনার নির্ধারিত জায়গা, চাহিদা ও ব্র্যান্ড পরিচয় অনুযায়ী বিশেষভাবে তৈরি মেড-টু-অর্ডার সাইনেজ।",
         image: "https://imglink.cc/cdn/3hhbD97k4E.jpg",
         tag: "আপনার ব্র্যান্ডের জন্য তৈরি",
-        href: "/services/custom-signage",
+        href: "/services/pylon-outdoor-signs",
       },
     ],
   },
@@ -148,12 +150,14 @@ export default function ServiceCategories() {
 
   useEffect(() => {
     const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+
     if (savedLang === "EN" || savedLang === "বাংলা") {
       setLang(savedLang);
     }
 
     const handleLangChange = (event) => {
       const nextLang = event?.detail;
+
       if (nextLang === "EN" || nextLang === "বাংলা") {
         setLang(nextLang);
       }
