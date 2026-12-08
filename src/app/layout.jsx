@@ -14,9 +14,9 @@ export const metadata = {
   description:
     "Professional signage solutions for businesses in Bangladesh. Signs That Build Business.",
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
 };
 

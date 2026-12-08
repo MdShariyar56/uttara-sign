@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Images } from "lucide-react";
 
@@ -19,35 +19,41 @@ const content = {
     bottomDescription:
       "Let's discuss your preferred style, materials and requirements to explore the right signage concept for your space.",
     cta: "Discuss your design",
+    ideaLabel: "YOUR NEXT IDEA",
     items: [
       {
         title: "Illuminated Storefront",
         category: "FRONT-LIT LETTERS",
-        image: "https://www.signsatelier.com/wp-content/uploads/2024/02/frontlit-storefront-sign.webp",
+        image:
+          "https://www.signsatelier.com/wp-content/uploads/2024/02/frontlit-storefront-sign.webp",
         className: "lg:col-span-2 lg:row-span-2",
       },
       {
         title: "Premium Letter Finish",
         category: "METAL FINISH",
-        image: "https://sunsignus.com/cdn/shop/files/55_f1fc5ad0-3975-4750-b30e-47da818f8f2c_1024x1024.jpg?v=1741338865",
+        image:
+          "https://sunsignus.com/cdn/shop/files/55_f1fc5ad0-3975-4750-b30e-47da818f8f2c_1024x1024.jpg?v=1741338865",
         className: "",
       },
       {
         title: "Backlit Brand Identity",
         category: "HALO-LIT LETTERS",
-        image: "https://neonwill.com/cdn/shop/files/front-back-lit-channel-letters-fr_3.jpg?v=1744879424&width=1024",
+        image:
+          "https://neonwill.com/cdn/shop/files/front-back-lit-channel-letters-fr_3.jpg?v=1744879424&width=1024",
         className: "",
       },
       {
         title: "Modern Retail Signage",
         category: "RETAIL SIGNAGE",
-        image: "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
+        image:
+          "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
         className: "",
       },
       {
         title: "Dimensional Office Sign",
         category: "CORPORATE SIGNAGE",
-        image: "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
+        image:
+          "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
         className: "lg:col-span-2",
       },
     ],
@@ -63,35 +69,41 @@ const content = {
     bottomDescription:
       "আপনার পছন্দের স্টাইল, উপকরণ ও প্রয়োজন নিয়ে আলোচনা করে উপযুক্ত সাইনেজের ধারণা তৈরি করি।",
     cta: "ডিজাইন নিয়ে আলোচনা করুন",
+    ideaLabel: "আপনার পরবর্তী আইডিয়া",
     items: [
       {
         title: "আলোকিত স্টোরফ্রন্ট",
         category: "ফ্রন্ট-লিট লেটার",
-        image: "https://www.signsatelier.com/wp-content/uploads/2024/02/frontlit-storefront-sign.webp",
+        image:
+          "https://www.signsatelier.com/wp-content/uploads/2024/02/frontlit-storefront-sign.webp",
         className: "lg:col-span-2 lg:row-span-2",
       },
       {
         title: "প্রিমিয়াম লেটার ফিনিশ",
         category: "মেটাল ফিনিশ",
-        image: "https://sunsignus.com/cdn/shop/files/55_f1fc5ad0-3975-4750-b30e-47da818f8f2c_1024x1024.jpg?v=1741338865",
+        image:
+          "https://sunsignus.com/cdn/shop/files/55_f1fc5ad0-3975-4750-b30e-47da818f8f2c_1024x1024.jpg?v=1741338865",
         className: "",
       },
       {
         title: "ব্যাকলিট ব্র্যান্ড পরিচিতি",
         category: "হ্যালো-লিট লেটার",
-        image: "https://neonwill.com/cdn/shop/files/front-back-lit-channel-letters-fr_3.jpg?v=1744879424&width=1024",
+        image:
+          "https://neonwill.com/cdn/shop/files/front-back-lit-channel-letters-fr_3.jpg?v=1744879424&width=1024",
         className: "",
       },
       {
         title: "আধুনিক রিটেইল সাইনেজ",
         category: "রিটেইল সাইনেজ",
-        image: "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
+        image:
+          "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
         className: "",
       },
       {
         title: "থ্রিডি অফিস সাইন",
         category: "কর্পোরেট সাইনেজ",
-        image: "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
+        image:
+          "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
         className: "lg:col-span-2",
       },
     ],
@@ -103,17 +115,28 @@ export default function ChannelLetterGallery() {
 
   useEffect(() => {
     const updateLanguage = () => {
-      const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      setLang(saved === "বাংলা" ? "বাংলা" : "EN");
+      const savedLanguage = localStorage.getItem(
+        LANGUAGE_STORAGE_KEY
+      );
+
+      setLang(savedLanguage === "বাংলা" ? "বাংলা" : "EN");
     };
 
     updateLanguage();
 
-    window.addEventListener("uttara-language-change", updateLanguage);
+    window.addEventListener(
+      "uttara-language-change",
+      updateLanguage
+    );
+
     window.addEventListener("storage", updateLanguage);
 
     return () => {
-      window.removeEventListener("uttara-language-change", updateLanguage);
+      window.removeEventListener(
+        "uttara-language-change",
+        updateLanguage
+      );
+
       window.removeEventListener("storage", updateLanguage);
     };
   }, []);
@@ -124,7 +147,7 @@ export default function ChannelLetterGallery() {
     <section className="relative overflow-hidden bg-[var(--background)] py-20 transition-colors duration-300 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
 
-        {/* Heading */}
+        {/* Section Heading */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <motion.div
@@ -134,6 +157,7 @@ export default function ChannelLetterGallery() {
               className="mb-5 flex items-center gap-3"
             >
               <span className="h-[2px] w-8 bg-[var(--brand)]" />
+
               <span className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--brand)]">
                 {t.eyebrow}
               </span>
@@ -165,11 +189,14 @@ export default function ChannelLetterGallery() {
         <div className="grid auto-rows-[250px] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[260px] lg:grid-cols-4">
           {t.items.map((item, index) => (
             <motion.article
-              key={item.image}
+              key={`${item.title}-${index}`}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: (index % 3) * 0.1 }}
+              transition={{
+                duration: 0.55,
+                delay: (index % 3) * 0.1,
+              }}
               className={`group relative overflow-hidden rounded-2xl bg-[var(--surface)] ${item.className}`}
             >
               <img
@@ -184,12 +211,14 @@ export default function ChannelLetterGallery() {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent transition-opacity duration-300 group-hover:from-black/90" />
 
+              {/* Category */}
               <div className="absolute left-5 top-5">
                 <span className="rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-[10px] font-bold tracking-[0.15em] text-white backdrop-blur-md">
                   {item.category}
                 </span>
               </div>
 
+              {/* Card Content */}
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
                 <div>
                   <span className="mb-2 block text-[10px] font-semibold tracking-[0.18em] text-white/65">
@@ -220,8 +249,9 @@ export default function ChannelLetterGallery() {
           <div className="max-w-2xl">
             <div className="mb-3 flex items-center gap-2 text-[var(--brand)]">
               <Images size={19} />
+
               <span className="text-xs font-bold uppercase tracking-[0.16em]">
-                {lang === "বাংলা" ? "আপনার আইডিয়া" : "YOUR NEXT IDEA"}
+                {t.ideaLabel}
               </span>
             </div>
 
@@ -234,13 +264,13 @@ export default function ChannelLetterGallery() {
             </p>
           </div>
 
-          <a
+          <Link
             href="/get-a-quote"
             className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[var(--brand)] px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-red-500/20"
           >
             {t.cta}
             <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </motion.div>
 
       </div>

@@ -44,7 +44,7 @@ const content = {
     ],
     servicesTitle: "Our Services",
     services: [
-      { name: "3D Channel Letters", href: "/services/3d-channel-letters" },
+      { name: "3D Channel Letters", href: "/services/3d-channel-letter-signs" },
       { name: "LED Signage", href: "/services/led-signage" },
       { name: "Acrylic Signage", href: "/services/acrylic-signage" },
       {
