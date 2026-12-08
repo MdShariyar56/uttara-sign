@@ -166,8 +166,8 @@ export default function ChannelLetterHero() {
 
               {/* Service Image */}
               <Image
-                src="/images/services/channel-letter-detail.jpg"
-                alt="3D channel letter signage example"
+                src="https://www.signsatelier.com/wp-content/uploads/2024/02/frontlit-storefront-sign.webp"
+                alt="3D illuminated channel letter signage"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

@@ -14,6 +14,17 @@ import {
 
 const LANGUAGE_STORAGE_KEY = "uttara-language";
 
+const signageImages = {
+  channelLetter:
+    "https://i.etsystatic.com/64233988/r/il/98b35a/7788730570/il_1080xN.7788730570_pf9k.jpg",
+
+  lightBox:
+    "https://www.selegnasigns.com/cdn/shop/files/storefront-projecting-light-box-cafe.jpg?v=1770758840&width=2000",
+
+  ledDisplay:
+    "https://s.alicdn.com/@sc04/kf/H6b3880c81b4e40a5ae15ad9364cd667fi/P5-Outdoor-Led-Screen-Size-960mmx960mm-Cabinet-Big-Advertising-Billboard-Led-Signs-Display-Screen.jpg",
+};
+
 const content = {
   EN: {
     eyebrow: "EXPLORE LED SIGNAGE TYPES",
@@ -34,7 +45,7 @@ const content = {
           "Custom lettering and branding",
           "Suitable for storefronts and buildings",
         ],
-        image: "/images/services/led-signage/led-channel-letter.jpg",
+        image: signageImages.channelLetter,
         tag: "DIMENSIONAL LIGHTING",
       },
       {
@@ -48,7 +59,7 @@ const content = {
           "Custom shapes and dimensions",
           "Suitable for indoor and outdoor display",
         ],
-        image: "/images/services/led-signage/led-light-box.jpg",
+        image: signageImages.lightBox,
         tag: "ILLUMINATED DISPLAY",
       },
       {
@@ -62,7 +73,7 @@ const content = {
           "Content-based presentation",
           "Suitable for selected commercial spaces",
         ],
-        image: "/images/services/led-signage/led-display.jpg",
+        image: signageImages.ledDisplay,
         tag: "DIGITAL VISUALS",
       },
     ],
@@ -91,7 +102,7 @@ const content = {
           "নিজস্ব অক্ষর ও ব্র্যান্ডিং ডিজাইন",
           "দোকান ও ভবনের জন্য উপযোগী",
         ],
-        image: "/images/services/led-signage/led-channel-letter.jpg",
+        image: signageImages.channelLetter,
         tag: "ডাইমেনশনাল লাইটিং",
       },
       {
@@ -105,7 +116,7 @@ const content = {
           "নিজস্ব আকৃতি ও মাপের ডিজাইন",
           "ইনডোর ও আউটডোর ব্যবহারের সুযোগ",
         ],
-        image: "/images/services/led-signage/led-light-box.jpg",
+        image: signageImages.lightBox,
         tag: "ইলুমিনেটেড ডিসপ্লে",
       },
       {
@@ -119,7 +130,7 @@ const content = {
           "কনটেন্টভিত্তিক যোগাযোগ",
           "নির্বাচিত বাণিজ্যিক স্থানের জন্য উপযোগী",
         ],
-        image: "/images/services/led-signage/led-display.jpg",
+        image: signageImages.ledDisplay,
         tag: "ডিজিটাল ভিজ্যুয়াল",
       },
     ],
@@ -130,39 +141,124 @@ const content = {
   },
 };
 
+function SignageTypeCard({ item, index, lang }) {
+  const [imageError, setImageError] = useState(false);
+  const Icon = item.icon;
+
+  return (
+    <motion.div
+      key={`${lang}-${item.number}`}
+      initial={{ opacity: 0, y: 35 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.65,
+        delay: index * 0.12,
+      }}
+      className="group overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--background)] transition-all duration-500 hover:-translate-y-2 hover:border-[var(--brand)]/40 hover:shadow-2xl hover:shadow-black/[0.05]"
+    >
+      {/* Image */}
+      <div className="relative aspect-[5/3.5] overflow-hidden bg-gradient-to-br from-[#292929] via-[#1d1d1d] to-[#111111]">
+        {!imageError && (
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageError(true)}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+        )}
+
+        {/* Fallback */}
+        {imageError && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Icon size={55} className="text-white/30" strokeWidth={1.2} />
+          </div>
+        )}
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
+
+        {/* Number */}
+        <span className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/20 text-sm font-bold text-white backdrop-blur-md">
+          {lang === "বাংলা"
+            ? ["০১", "০২", "০৩"][index]
+            : ["01", "02", "03"][index]}
+        </span>
+
+        {/* Tag */}
+        <span className="absolute bottom-5 left-5 rounded-full border border-white/25 bg-black/25 px-3 py-2 text-[10px] font-bold tracking-wider text-white backdrop-blur-md">
+          {item.tag}
+        </span>
+      </div>
+
+      {/* Content */}
+      <div className="p-7">
+        <div className="flex items-center justify-between">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--brand)] transition-all duration-300 group-hover:bg-[var(--brand)] group-hover:text-white">
+            <Icon size={23} strokeWidth={1.8} />
+          </div>
+
+          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
+            {content[lang].exploreLabel}
+          </span>
+        </div>
+
+        <h3 className="mt-7 text-xl font-bold text-[var(--foreground)] transition-colors duration-300 group-hover:text-[var(--brand)]">
+          {item.title}
+        </h3>
+
+        <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+          {item.description}
+        </p>
+
+        {/* Features */}
+        <div className="mt-7 space-y-3 border-t border-[var(--border)] pt-6">
+          {item.features.map((feature) => (
+            <div key={feature} className="flex items-start gap-3">
+              <CheckCircle2
+                size={16}
+                className="mt-0.5 shrink-0 text-[var(--brand)]"
+              />
+
+              <span className="text-xs leading-6 text-[var(--muted)]">
+                {feature}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Accent */}
+        <div className="mt-7 flex items-center justify-between">
+          <span className="h-[2px] w-12 bg-[var(--brand)] transition-all duration-500 group-hover:w-24" />
+
+          <ArrowUpRight
+            size={20}
+            className="text-[var(--muted)] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[var(--brand)]"
+          />
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function LEDSignageTypes() {
   const [lang, setLang] = useState("EN");
 
   useEffect(() => {
-    const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-
-    if (savedLang === "EN" || savedLang === "বাংলা") {
-      setLang(savedLang);
-    }
-
-    const handleLangChange = (event) => {
-      const nextLang = event?.detail;
-
-      if (nextLang === "EN" || nextLang === "বাংলা") {
-        setLang(nextLang);
-      }
+    const updateLanguage = () => {
+      const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      setLang(savedLang === "বাংলা" ? "বাংলা" : "EN");
     };
 
-    const handleStorageChange = (event) => {
-      if (
-        event.key === LANGUAGE_STORAGE_KEY &&
-        (event.newValue === "EN" || event.newValue === "বাংলা")
-      ) {
-        setLang(event.newValue);
-      }
-    };
+    updateLanguage();
 
-    window.addEventListener("uttara-language-change", handleLangChange);
-    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("uttara-language-change", updateLanguage);
+    window.addEventListener("storage", updateLanguage);
 
     return () => {
-      window.removeEventListener("uttara-language-change", handleLangChange);
-      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("uttara-language-change", updateLanguage);
+      window.removeEventListener("storage", updateLanguage);
     };
   }, []);
 
@@ -205,97 +301,14 @@ export default function LEDSignageTypes() {
 
         {/* Type Cards */}
         <div className="grid gap-7 lg:grid-cols-3">
-          {t.types.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <motion.div
-                key={`${lang}-${item.number}`}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.65,
-                  delay: index * 0.12,
-                }}
-                className="group overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--background)] transition-all duration-500 hover:-translate-y-2 hover:border-[var(--brand)]/40 hover:shadow-2xl hover:shadow-black/[0.05]"
-              >
-                {/* Image */}
-                <div className="relative aspect-[5/3.5] overflow-hidden bg-[var(--surface)]">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
-
-                  {/* Number */}
-                  <span className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/20 text-sm font-bold text-white backdrop-blur-md">
-                    {lang === "বাংলা"
-                      ? ["০১", "০২", "০৩"][index]
-                      : ["01", "02", "03"][index]}
-                  </span>
-
-                  {/* Tag */}
-                  <span className="absolute bottom-5 left-5 rounded-full border border-white/25 bg-black/25 px-3 py-2 text-[10px] font-bold tracking-wider text-white backdrop-blur-md">
-                    {item.tag}
-                  </span>
-                </div>
-
-                {/* Content */}
-                <div className="p-7">
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--brand)] transition-all duration-300 group-hover:bg-[var(--brand)] group-hover:text-white">
-                      <Icon size={23} strokeWidth={1.8} />
-                    </div>
-
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
-                      {t.exploreLabel}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-7 text-xl font-bold text-[var(--foreground)] transition-colors duration-300 group-hover:text-[var(--brand)]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                    {item.description}
-                  </p>
-
-                  {/* Features */}
-                  <div className="mt-7 space-y-3 border-t border-[var(--border)] pt-6">
-                    {item.features.map((feature) => (
-                      <div
-                        key={feature}
-                        className="flex items-start gap-3"
-                      >
-                        <CheckCircle2
-                          size={16}
-                          className="mt-0.5 shrink-0 text-[var(--brand)]"
-                        />
-
-                        <span className="text-xs leading-6 text-[var(--muted)]">
-                          {feature}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Bottom Accent */}
-                  <div className="mt-7 flex items-center justify-between">
-                    <span className="h-[2px] w-12 bg-[var(--brand)] transition-all duration-500 group-hover:w-24" />
-
-                    <ArrowUpRight
-                      size={20}
-                      className="text-[var(--muted)] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[var(--brand)]"
-                    />
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+          {t.types.map((item, index) => (
+            <SignageTypeCard
+              key={`${item.number}-${index}`}
+              item={item}
+              index={index}
+              lang={lang}
+            />
+          ))}
         </div>
 
         {/* Bottom Note */}

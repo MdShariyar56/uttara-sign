@@ -7,6 +7,14 @@ import { ArrowUpRight, Images } from "lucide-react";
 
 const LANGUAGE_STORAGE_KEY = "uttara-language";
 
+const galleryImages = [
+  "https://i.etsystatic.com/37674506/r/il/24e828/7759416991/il_fullxfull.7759416991_bg73.jpg",
+  "https://s.alicdn.com/%40sc04/kf/H9b6986e05f8b43f59f66ec465db570afB/Lc-Sign-Factory-Wholesale-Custom-Backlit-Business-Logo-3d-Acrylic-Led-Letter-Acrylic-Led-Illuminated-Sign-for-Business.jpg",
+  "https://i.etsystatic.com/25903056/r/il/b467a0/7629014773/il_fullxfull.7629014773_o6zt.jpg",
+  "https://i.etsystatic.com/59191712/r/il/f31dbb/6933128857/il_fullxfull.6933128857_ez2o.jpg",
+  "https://i.etsystatic.com/67602105/r/il/a7d6a2/8591248202/il_794xN.8591248202_al0j.jpg",
+];
+
 const content = {
   EN: {
     eyebrow: "OUR WORK GALLERY",
@@ -17,35 +25,30 @@ const content = {
       {
         title: "3D Acrylic Letters",
         category: "Dimensional Signage",
-        image: "/images/services/acrylic-signage/gallery-01.jpg",
         alt: "3D acrylic lettering signage",
         size: "large",
       },
       {
         title: "Reception Wall Branding",
         category: "Office Signage",
-        image: "/images/services/acrylic-signage/gallery-02.jpg",
         alt: "Acrylic reception wall branding",
         size: "normal",
       },
       {
         title: "Illuminated Acrylic",
         category: "LED Signage",
-        image: "/images/services/acrylic-signage/gallery-03.jpg",
         alt: "Illuminated acrylic sign",
         size: "normal",
       },
       {
         title: "Custom Acrylic Display",
         category: "Custom Design",
-        image: "/images/services/acrylic-signage/gallery-04.jpg",
         alt: "Custom acrylic signage display",
         size: "normal",
       },
       {
         title: "Modern Wall Sign",
         category: "Interior Branding",
-        image: "/images/services/acrylic-signage/gallery-05.jpg",
         alt: "Modern acrylic wall sign",
         size: "large",
       },
@@ -66,35 +69,30 @@ const content = {
       {
         title: "থ্রিডি অ্যাক্রিলিক লেটার",
         category: "ডাইমেনশনাল সাইনেজ",
-        image: "/images/services/acrylic-signage/gallery-01.jpg",
         alt: "থ্রিডি অ্যাক্রিলিক লেটার সাইনেজ",
         size: "large",
       },
       {
         title: "রিসেপশন ওয়াল ব্র্যান্ডিং",
         category: "অফিস সাইনেজ",
-        image: "/images/services/acrylic-signage/gallery-02.jpg",
         alt: "অ্যাক্রিলিক রিসেপশন ওয়াল ব্র্যান্ডিং",
         size: "normal",
       },
       {
         title: "ইলুমিনেটেড অ্যাক্রিলিক",
         category: "এলইডি সাইনেজ",
-        image: "/images/services/acrylic-signage/gallery-03.jpg",
         alt: "আলোকিত অ্যাক্রিলিক সাইন",
         size: "normal",
       },
       {
         title: "কাস্টম অ্যাক্রিলিক ডিসপ্লে",
         category: "কাস্টম ডিজাইন",
-        image: "/images/services/acrylic-signage/gallery-04.jpg",
         alt: "কাস্টম অ্যাক্রিলিক সাইনেজ ডিসপ্লে",
         size: "normal",
       },
       {
         title: "মডার্ন ওয়াল সাইন",
         category: "ইন্টেরিয়র ব্র্যান্ডিং",
-        image: "/images/services/acrylic-signage/gallery-05.jpg",
         alt: "মডার্ন অ্যাক্রিলিক ওয়াল সাইন",
         size: "large",
       },
@@ -111,35 +109,22 @@ export default function AcrylicSignageGallery() {
   const [lang, setLang] = useState("EN");
 
   useEffect(() => {
-    const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    const updateLanguage = () => {
+      const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
 
-    if (savedLang === "EN" || savedLang === "বাংলা") {
-      setLang(savedLang);
-    }
-
-    const handleLangChange = (event) => {
-      const nextLang = event?.detail;
-
-      if (nextLang === "EN" || nextLang === "বাংলা") {
-        setLang(nextLang);
+      if (savedLang === "EN" || savedLang === "বাংলা") {
+        setLang(savedLang);
       }
     };
 
-    const handleStorageChange = (event) => {
-      if (
-        event.key === LANGUAGE_STORAGE_KEY &&
-        (event.newValue === "EN" || event.newValue === "বাংলা")
-      ) {
-        setLang(event.newValue);
-      }
-    };
+    updateLanguage();
 
-    window.addEventListener("uttara-language-change", handleLangChange);
-    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("uttara-language-change", updateLanguage);
+    window.addEventListener("storage", updateLanguage);
 
     return () => {
-      window.removeEventListener("uttara-language-change", handleLangChange);
-      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("uttara-language-change", updateLanguage);
+      window.removeEventListener("storage", updateLanguage);
     };
   }, []);
 
@@ -173,7 +158,6 @@ export default function AcrylicSignageGallery() {
 
         {/* Gallery Grid */}
         <div className="mt-14 grid auto-rows-[240px] grid-cols-1 gap-4 sm:grid-cols-2 sm:auto-rows-[260px] lg:grid-cols-3 lg:auto-rows-[280px]">
-
           {t.gallery.map((item, index) => (
             <motion.div
               key={`${lang}-${index}`}
@@ -189,10 +173,13 @@ export default function AcrylicSignageGallery() {
               }`}
             >
               <img
-                src={item.image}
+                src={galleryImages[index]}
                 alt={item.alt}
                 loading="lazy"
                 className="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
+                onError={(event) => {
+                  event.currentTarget.style.display = "none";
+                }}
               />
 
               {/* Image Overlay */}
@@ -221,7 +208,6 @@ export default function AcrylicSignageGallery() {
               </div>
             </motion.div>
           ))}
-
         </div>
 
         {/* Bottom CTA */}
@@ -234,7 +220,6 @@ export default function AcrylicSignageGallery() {
           className="mt-14 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] p-7 sm:p-10"
         >
           <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
-
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 text-[var(--brand)]">
                 <Images size={17} />
@@ -259,7 +244,6 @@ export default function AcrylicSignageGallery() {
               {t.button}
               <ArrowUpRight size={17} />
             </a>
-
           </div>
         </motion.div>
 

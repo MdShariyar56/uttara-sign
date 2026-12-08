@@ -1,9 +1,7 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -50,46 +48,30 @@ const content = {
 
 export default function LEDSignageHero() {
   const [lang, setLang] = useState("EN");
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
-    const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-
-    if (savedLang === "EN" || savedLang === "বাংলা") {
-      setLang(savedLang);
-    }
-
-    const handleLangChange = (event) => {
-      const nextLang = event?.detail;
-
-      if (nextLang === "EN" || nextLang === "বাংলা") {
-        setLang(nextLang);
-      }
+    const updateLanguage = () => {
+      const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      setLang(savedLang === "বাংলা" ? "বাংলা" : "EN");
     };
 
-    const handleStorageChange = (event) => {
-      if (
-        event.key === LANGUAGE_STORAGE_KEY &&
-        (event.newValue === "EN" || event.newValue === "বাংলা")
-      ) {
-        setLang(event.newValue);
-      }
-    };
+    updateLanguage();
 
-    window.addEventListener("uttara-language-change", handleLangChange);
-    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("uttara-language-change", updateLanguage);
+    window.addEventListener("storage", updateLanguage);
 
     return () => {
-      window.removeEventListener("uttara-language-change", handleLangChange);
-      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("uttara-language-change", updateLanguage);
+      window.removeEventListener("storage", updateLanguage);
     };
   }, []);
 
-  const t = content[lang] || content.EN;
+  const t = content[lang];
 
   return (
     <section className="relative overflow-hidden bg-[var(--background)] px-5 pb-20 pt-32 transition-colors duration-300 sm:px-8 lg:px-10 lg:pb-28 lg:pt-40">
       <div className="mx-auto max-w-7xl">
-
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
 
           {/* Left Content */}
@@ -100,7 +82,6 @@ export default function LEDSignageHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              {/* Eyebrow */}
               <div className="mb-7 inline-flex items-center gap-3">
                 <span className="h-[2px] w-9 bg-[var(--brand)]" />
                 <span className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--brand)]">
@@ -108,7 +89,6 @@ export default function LEDSignageHero() {
                 </span>
               </div>
 
-              {/* Heading */}
               <h1 className="max-w-3xl text-4xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl lg:text-7xl">
                 {t.headingLine1}
                 <span className="mt-2 block text-[var(--brand)]">
@@ -116,7 +96,6 @@ export default function LEDSignageHero() {
                 </span>
               </h1>
 
-              {/* Description */}
               <p className="mt-7 max-w-xl text-sm leading-8 text-[var(--muted)] sm:text-base">
                 {t.description}
               </p>
@@ -128,7 +107,6 @@ export default function LEDSignageHero() {
                   className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#E63946] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#d72e3b] hover:shadow-xl hover:shadow-red-500/20"
                 >
                   {t.primaryCta}
-
                   <ArrowUpRight
                     size={18}
                     className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -140,7 +118,6 @@ export default function LEDSignageHero() {
                   className="group inline-flex items-center justify-center gap-3 rounded-full border border-[var(--border)] px-7 py-4 text-sm font-semibold text-[var(--foreground)] transition-all duration-300 hover:border-[var(--brand)] hover:text-[var(--brand)]"
                 >
                   {t.secondaryCta}
-
                   <ArrowUpRight
                     size={17}
                     className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -150,18 +127,20 @@ export default function LEDSignageHero() {
 
               {/* Features */}
               <div className="mt-10 flex flex-wrap gap-x-6 gap-y-4 border-t border-[var(--border)] pt-7">
-                {[t.feature1, t.feature2, t.feature3].map((feature) => (
-                  <div
-                    key={feature}
-                    className="flex items-center gap-2 text-xs font-medium text-[var(--muted)]"
-                  >
-                    <CheckCircle2
-                      size={15}
-                      className="shrink-0 text-[var(--brand)]"
-                    />
-                    {feature}
-                  </div>
-                ))}
+                {[t.feature1, t.feature2, t.feature3].map(
+                  (feature, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center gap-2 text-xs font-medium text-[var(--muted)]"
+                    >
+                      <CheckCircle2
+                        size={15}
+                        className="shrink-0 text-[var(--brand)]"
+                      />
+                      {feature}
+                    </div>
+                  )
+                )}
               </div>
             </motion.div>
           </div>
@@ -174,14 +153,26 @@ export default function LEDSignageHero() {
             className="relative mx-auto w-full max-w-xl"
           >
             <div className="relative aspect-[4/4.5] overflow-hidden rounded-3xl bg-[var(--surface)]">
-              <Image
-                src="/images/services/led-signage-detail.jpg"
-                alt="Modern illuminated LED business signage"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
+
+              {!imageError && (
+                <img
+                  src="https://iqrorwxhkmpnli5p.ldycdn.com/cloud/ppBplKnpljSRqlromllnkp/Illuminated-Lettering-At-Night.jpg"
+                  alt="Illuminated LED channel letter signage on a modern storefront at night"
+                  loading="eager"
+                  fetchPriority="high"
+                  onError={() => setImageError(true)}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
+
+              {imageError && (
+                <div className="absolute inset-0 flex items-center justify-center bg-[var(--surface)]">
+                  <Lightbulb
+                    size={48}
+                    className="text-[var(--brand)]"
+                  />
+                </div>
+              )}
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10" />
 
@@ -233,7 +224,6 @@ export default function LEDSignageHero() {
             {/* Decorative Ring */}
             <div className="pointer-events-none absolute -right-5 -top-5 -z-10 h-32 w-32 rounded-full border border-[var(--brand)]/20" />
           </motion.div>
-
         </div>
       </div>
     </section>

@@ -7,6 +7,14 @@ import { ArrowUpRight, Images } from "lucide-react";
 
 const LANGUAGE_STORAGE_KEY = "uttara-language";
 
+const galleryImages = [
+  "https://i.etsystatic.com/39263537/r/il/eac8a3/7669670842/il_fullxfull.7669670842_o6c8.jpg",
+  "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/a44048141355355.62526b1b97dd9.jpg",
+  "https://porgoservices.com/assets/enseignes-CDiK8L6C.jpg",
+  "https://buddhiprint.lk/images/portfolio_signage2_1772708216901.png",
+  "https://szledworld.com/wp-content/uploads/2023/10/LED-Advertising-Display-Featured.jpg",
+];
+
 const content = {
   EN: {
     eyebrow: "OUR VISUAL SHOWCASE",
@@ -18,31 +26,31 @@ const content = {
       {
         title: "LED Channel Letter Sign",
         category: "CHANNEL LETTER",
-        image: "/images/services/led-signage/gallery-01.jpg",
+        image: galleryImages[0],
         size: "large",
       },
       {
         title: "Illuminated Light Box",
         category: "LIGHT BOX",
-        image: "/images/services/led-signage/gallery-02.jpg",
+        image: galleryImages[1],
         size: "small",
       },
       {
         title: "Modern Storefront Sign",
         category: "STOREFRONT",
-        image: "/images/services/led-signage/gallery-03.jpg",
+        image: galleryImages[2],
         size: "small",
       },
       {
         title: "Corporate LED Branding",
         category: "CORPORATE",
-        image: "/images/services/led-signage/gallery-04.jpg",
+        image: galleryImages[3],
         size: "small",
       },
       {
         title: "Creative LED Display",
         category: "LED DISPLAY",
-        image: "/images/services/led-signage/gallery-05.jpg",
+        image: galleryImages[4],
         size: "large",
       },
     ],
@@ -62,31 +70,31 @@ const content = {
       {
         title: "LED চ্যানেল লেটার সাইন",
         category: "চ্যানেল লেটার",
-        image: "/images/services/led-signage/gallery-01.jpg",
+        image: galleryImages[0],
         size: "large",
       },
       {
         title: "আলোকিত লাইট বক্স",
         category: "লাইট বক্স",
-        image: "/images/services/led-signage/gallery-02.jpg",
+        image: galleryImages[1],
         size: "small",
       },
       {
         title: "আধুনিক স্টোরফ্রন্ট সাইন",
         category: "স্টোরফ্রন্ট",
-        image: "/images/services/led-signage/gallery-03.jpg",
+        image: galleryImages[2],
         size: "small",
       },
       {
         title: "কর্পোরেট LED ব্র্যান্ডিং",
         category: "কর্পোরেট",
-        image: "/images/services/led-signage/gallery-04.jpg",
+        image: galleryImages[3],
         size: "small",
       },
       {
         title: "ক্রিয়েটিভ LED ডিসপ্লে",
         category: "LED ডিসপ্লে",
-        image: "/images/services/led-signage/gallery-05.jpg",
+        image: galleryImages[4],
         size: "large",
       },
     ],
@@ -97,39 +105,87 @@ const content = {
   },
 };
 
+function GalleryCard({ item, index, lang }) {
+  const [imageError, setImageError] = useState(false);
+
+  return (
+    <motion.div
+      key={`${lang}-${index}`}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.6,
+        delay: index * 0.08,
+      }}
+      className={`group relative isolate overflow-hidden rounded-3xl bg-[#1d1d1d] ${
+        item.size === "large" ? "lg:col-span-2" : "lg:col-span-1"
+      }`}
+    >
+      {/* Image */}
+      {!imageError && (
+        <img
+          src={item.image}
+          alt={item.title}
+          loading="lazy"
+          decoding="async"
+          onError={() => setImageError(true)}
+          className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+      )}
+
+      {/* Fallback Background */}
+      {imageError && (
+        <div className="absolute inset-0 -z-20 bg-gradient-to-br from-[#292929] via-[#1d1d1d] to-[#111111]" />
+      )}
+
+      {/* Overlay */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/20 to-black/10 transition-all duration-500 group-hover:from-black/95" />
+
+      {/* Top Category */}
+      <div className="absolute left-6 top-6">
+        <span className="rounded-full border border-white/20 bg-black/20 px-4 py-2 text-[10px] font-bold tracking-[0.15em] text-white backdrop-blur-md">
+          {item.category}
+        </span>
+      </div>
+
+      {/* Content */}
+      <div className="flex h-full flex-col justify-end p-6 sm:p-8">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h3 className="max-w-md text-xl font-bold text-white transition-colors duration-300 group-hover:text-[var(--brand)] sm:text-2xl">
+              {item.title}
+            </h3>
+
+            <span className="mt-4 block h-[2px] w-10 bg-[var(--brand)] transition-all duration-500 group-hover:w-20" />
+          </div>
+
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-300 group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)]">
+            <ArrowUpRight size={20} />
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function LEDSignageGallery() {
   const [lang, setLang] = useState("EN");
 
   useEffect(() => {
-    const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-
-    if (savedLang === "EN" || savedLang === "বাংলা") {
-      setLang(savedLang);
-    }
-
-    const handleLangChange = (event) => {
-      const nextLang = event?.detail;
-
-      if (nextLang === "EN" || nextLang === "বাংলা") {
-        setLang(nextLang);
-      }
+    const updateLanguage = () => {
+      const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      setLang(savedLang === "বাংলা" ? "বাংলা" : "EN");
     };
 
-    const handleStorageChange = (event) => {
-      if (
-        event.key === LANGUAGE_STORAGE_KEY &&
-        (event.newValue === "EN" || event.newValue === "বাংলা")
-      ) {
-        setLang(event.newValue);
-      }
-    };
+    updateLanguage();
 
-    window.addEventListener("uttara-language-change", handleLangChange);
-    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("uttara-language-change", updateLanguage);
+    window.addEventListener("storage", updateLanguage);
 
     return () => {
-      window.removeEventListener("uttara-language-change", handleLangChange);
-      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("uttara-language-change", updateLanguage);
+      window.removeEventListener("storage", updateLanguage);
     };
   }, []);
 
@@ -172,58 +228,14 @@ export default function LEDSignageGallery() {
 
         {/* Gallery */}
         <div className="grid auto-rows-[260px] grid-cols-1 gap-5 sm:grid-cols-2 lg:auto-rows-[300px] lg:grid-cols-3">
-
           {t.gallery.map((item, index) => (
-            <motion.div
-              key={`${lang}-${item.title}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.08,
-              }}
-              className={`group relative isolate overflow-hidden rounded-3xl bg-[#1d1d1d] ${
-                item.size === "large" ? "lg:col-span-2" : "lg:col-span-1"
-              }`}
-            >
-              {/* Image */}
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-
-              {/* Overlay */}
-              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/20 to-black/10 transition-all duration-500 group-hover:from-black/95" />
-
-              {/* Top Category */}
-              <div className="absolute left-6 top-6">
-                <span className="rounded-full border border-white/20 bg-black/20 px-4 py-2 text-[10px] font-bold tracking-[0.15em] text-white backdrop-blur-md">
-                  {item.category}
-                </span>
-              </div>
-
-              {/* Content */}
-              <div className="flex h-full flex-col justify-end p-6 sm:p-8">
-                <div className="flex items-end justify-between gap-4">
-                  <div>
-                    <h3 className="max-w-md text-xl font-bold text-white transition-colors duration-300 group-hover:text-[var(--brand)] sm:text-2xl">
-                      {item.title}
-                    </h3>
-
-                    <span className="mt-4 block h-[2px] w-10 bg-[var(--brand)] transition-all duration-500 group-hover:w-20" />
-                  </div>
-
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-300 group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)]">
-                    <ArrowUpRight size={20} />
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+            <GalleryCard
+              key={`${item.category}-${index}`}
+              item={item}
+              index={index}
+              lang={lang}
+            />
           ))}
-
         </div>
 
         {/* Bottom CTA */}

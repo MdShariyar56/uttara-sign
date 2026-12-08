@@ -18,7 +18,7 @@ const typeItems = [
     number: "01",
     key: "front",
     icon: Sun,
-    image: "/images/services/channel-letter/front-lit.jpg",
+    image: "https://i.etsystatic.com/35750865/r/il/c8a43e/7512021352/il_fullxfull.7512021352_g8bx.jpg",
     title: {
       EN: "Front-lit Channel Letters",
       বাংলা: "ফ্রন্ট-লিট চ্যানেল লেটার",
@@ -41,7 +41,7 @@ const typeItems = [
     number: "02",
     key: "back",
     icon: Moon,
-    image: "/images/services/channel-letter/back-lit.jpg",
+    image: "https://cdn.shopify.com/s/files/1/0688/6513/0541/files/Halo_Lit_Channel_Letters.png?v=1766131256&width=1800",
     title: {
       EN: "Back-lit Channel Letters",
       বাংলা: "ব্যাক-লিট চ্যানেল লেটার",
@@ -64,7 +64,7 @@ const typeItems = [
     number: "03",
     key: "non",
     icon: Layers3,
-    image: "/images/services/channel-letter/non-illuminated.jpg",
+    image: "https://luxsignage.co/cdn/shop/collections/3d_non-illuminated.png?v=1759784353",
     title: {
       EN: "Non-illuminated Letters",
       বাংলা: "নন-ইলুমিনেটেড লেটার",
@@ -177,10 +177,14 @@ export default function ChannelLetterTypes() {
                 {/* Image */}
                 <div className="relative h-64 overflow-hidden bg-[#222]">
                   <img
-                    src={item.image}
-                    alt={item.title[lang] || item.title.EN}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+  src={item.image}
+  alt={item.title[lang] || item.title.EN}
+  loading="lazy"
+  onError={(e) => {
+    e.currentTarget.style.display = "none";
+  }}
+  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+/>
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 

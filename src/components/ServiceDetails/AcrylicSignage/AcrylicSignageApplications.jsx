@@ -26,43 +26,43 @@ const content = {
         title: "Retail & Storefronts",
         description:
           "Create a distinctive storefront identity with clean, modern acrylic lettering and displays.",
-        image: "/images/services/acrylic-signage/retail-storefront.jpg",
-        alt: "Acrylic signage in a retail storefront",
+          image: "https://cdn.bannerbuzz.com/media/catalog/product/l/e/led-acrylic-letters-letters-lifestyle-image-albllnled02_1_us.jpg",
+          alt: "Acrylic signage in a retail storefront",
       },
       {
         title: "Commercial Buildings",
         description:
           "Give commercial spaces a professional appearance with carefully designed acrylic signs.",
-        image: "/images/services/acrylic-signage/commercial-building.jpg",
-        alt: "Acrylic signage in a commercial building",
+          image: "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1920%2Cfit%3Dcrop/AGB3BgzbvDSLxZW6/logo-on-building-77IGlNqYPoWUHeOJ.jpg",
+          alt: "Acrylic signage in a commercial building",
       },
       {
         title: "Corporate Offices",
         description:
           "Display your company identity through reception signs, wall logos, and office branding.",
-        image: "/images/services/acrylic-signage/corporate-office.jpg",
-        alt: "Acrylic company logo in a corporate office",
+          image: "https://i.etsystatic.com/35750865/r/il/bf867d/8106753535/il_fullxfull.8106753535_27je.jpg",
+          alt: "Acrylic company logo in a corporate office",
       },
       {
         title: "Shopping Centers",
         description:
           "Make store names, directions, and brand displays easier to notice in busy retail spaces.",
-        image: "/images/services/acrylic-signage/shopping-center.jpg",
-        alt: "Acrylic signs in a shopping center",
+          image: "https://static.unpr.io/userfiles/R20wSTlCREJIRk1aZXY2TEdmUUo5UT09/images/mitt/produktion_skyltar.jpg?fixed=1&height=400&q=95&width=400",
+          alt: "Acrylic signs in a shopping center",
       },
       {
         title: "Hotels & Hospitality",
         description:
           "Add a polished touch to reception areas, room identification, and interior branding.",
-        image: "/images/services/acrylic-signage/hotel.jpg",
-        alt: "Acrylic signage in a hotel interior",
+          image: "https://blinksigns.com/wp-content/uploads/2024/12/What-Are-Acrylic-Lobby-Signs.webp",
+          alt: "Acrylic signage in a hotel interior",
       },
       {
         title: "Restaurants & Cafés",
         description:
           "Build a recognizable atmosphere with stylish acrylic logos and interior signs.",
-        image: "/images/services/acrylic-signage/restaurant.jpg",
-        alt: "Acrylic branding inside a restaurant",
+          image: "https://i.etsystatic.com/48487158/r/il/f0dfd8/7352694106/il_1080xN.7352694106_cytw.jpg",
+          alt: "Acrylic branding inside a restaurant",
       },
     ],
     bottomText:
@@ -80,43 +80,43 @@ const content = {
         title: "রিটেইল ও স্টোরফ্রন্ট",
         description:
           "আধুনিক অ্যাক্রিলিক লেটার ও ডিসপ্লের মাধ্যমে দোকানের জন্য আলাদা পরিচিতি তৈরি করুন।",
-        image: "/images/services/acrylic-signage/retail-storefront.jpg",
-        alt: "দোকানের সামনে অ্যাক্রিলিক সাইনেজ",
+          image: "https://cdn.bannerbuzz.com/media/catalog/product/l/e/led-acrylic-letters-letters-lifestyle-image-albllnled02_1_us.jpg",
+          alt: "দোকানের সামনে অ্যাক্রিলিক সাইনেজ",
       },
       {
         title: "কমার্শিয়াল বিল্ডিং",
         description:
           "পরিকল্পিত অ্যাক্রিলিক সাইনেজের মাধ্যমে বাণিজ্যিক স্থাপনায় পেশাদার লুক তৈরি করুন।",
-        image: "/images/services/acrylic-signage/commercial-building.jpg",
-        alt: "কমার্শিয়াল বিল্ডিংয়ে অ্যাক্রিলিক সাইনেজ",
+          image: "https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1920%2Cfit%3Dcrop/AGB3BgzbvDSLxZW6/logo-on-building-77IGlNqYPoWUHeOJ.jpg",
+          alt: "কমার্শিয়াল বিল্ডিংয়ে অ্যাক্রিলিক সাইনেজ",
       },
       {
         title: "কর্পোরেট অফিস",
         description:
           "রিসেপশন সাইন, ওয়াল লোগো এবং অফিস ব্র্যান্ডিংয়ের মাধ্যমে প্রতিষ্ঠানের পরিচয় তুলে ধরুন।",
-        image: "/images/services/acrylic-signage/corporate-office.jpg",
-        alt: "কর্পোরেট অফিসে অ্যাক্রিলিক লোগো",
+          image: "https://i.etsystatic.com/35750865/r/il/bf867d/8106753535/il_fullxfull.8106753535_27je.jpg",
+          alt: "কর্পোরেট অফিসে অ্যাক্রিলিক লোগো",
       },
       {
         title: "শপিং সেন্টার",
         description:
           "ব্যস্ত শপিং স্পেসে দোকানের নাম, দিকনির্দেশনা এবং ব্র্যান্ড ডিসপ্লে সহজে নজরে আনুন।",
-        image: "/images/services/acrylic-signage/shopping-center.jpg",
-        alt: "শপিং সেন্টারে অ্যাক্রিলিক সাইন",
+          image: "https://static.unpr.io/userfiles/R20wSTlCREJIRk1aZXY2TEdmUUo5UT09/images/mitt/produktion_skyltar.jpg?fixed=1&height=400&q=95&width=400",
+          alt: "শপিং সেন্টারে অ্যাক্রিলিক সাইন",
       },
       {
         title: "হোটেল ও হসপিটালিটি",
         description:
           "রিসেপশন, রুম আইডেন্টিফিকেশন এবং ইন্টেরিয়র ব্র্যান্ডিংয়ে মার্জিত লুক যোগ করুন।",
-        image: "/images/services/acrylic-signage/hotel.jpg",
-        alt: "হোটেলের ইন্টেরিয়রে অ্যাক্রিলিক সাইনেজ",
+          image: "https://blinksigns.com/wp-content/uploads/2024/12/What-Are-Acrylic-Lobby-Signs.webp",
+          alt: "হোটেলের ইন্টেরিয়রে অ্যাক্রিলিক সাইনেজ",
       },
       {
         title: "রেস্টুরেন্ট ও ক্যাফে",
         description:
           "স্টাইলিশ অ্যাক্রিলিক লোগো ও ইন্টেরিয়র সাইনের মাধ্যমে আলাদা পরিবেশ তৈরি করুন।",
-        image: "/images/services/acrylic-signage/restaurant.jpg",
-        alt: "রেস্টুরেন্টের ভেতরে অ্যাক্রিলিক ব্র্যান্ডিং",
+          image: "https://i.etsystatic.com/48487158/r/il/f0dfd8/7352694106/il_1080xN.7352694106_cytw.jpg",
+          alt: "রেস্টুরেন্টের ভেতরে অ্যাক্রিলিক ব্র্যান্ডিং",
       },
     ],
     bottomText:

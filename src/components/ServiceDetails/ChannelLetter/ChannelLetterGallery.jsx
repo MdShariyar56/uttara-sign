@@ -23,31 +23,31 @@ const content = {
       {
         title: "Illuminated Storefront",
         category: "FRONT-LIT LETTERS",
-        image: "/images/services/channel-letter/gallery-01.jpg",
+        image: "https://www.signsatelier.com/wp-content/uploads/2024/02/frontlit-storefront-sign.webp",
         className: "lg:col-span-2 lg:row-span-2",
       },
       {
         title: "Premium Letter Finish",
         category: "METAL FINISH",
-        image: "/images/services/channel-letter/gallery-02.jpg",
+        image: "https://sunsignus.com/cdn/shop/files/55_f1fc5ad0-3975-4750-b30e-47da818f8f2c_1024x1024.jpg?v=1741338865",
         className: "",
       },
       {
         title: "Backlit Brand Identity",
         category: "HALO-LIT LETTERS",
-        image: "/images/services/channel-letter/gallery-03.jpg",
+        image: "https://neonwill.com/cdn/shop/files/front-back-lit-channel-letters-fr_3.jpg?v=1744879424&width=1024",
         className: "",
       },
       {
         title: "Modern Retail Signage",
         category: "RETAIL SIGNAGE",
-        image: "/images/services/channel-letter/gallery-04.jpg",
+        image: "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
         className: "",
       },
       {
         title: "Dimensional Office Sign",
         category: "CORPORATE SIGNAGE",
-        image: "/images/services/channel-letter/gallery-05.jpg",
+        image: "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
         className: "lg:col-span-2",
       },
     ],
@@ -67,31 +67,31 @@ const content = {
       {
         title: "আলোকিত স্টোরফ্রন্ট",
         category: "ফ্রন্ট-লিট লেটার",
-        image: "/images/services/channel-letter/gallery-01.jpg",
+        image: "https://www.signsatelier.com/wp-content/uploads/2024/02/frontlit-storefront-sign.webp",
         className: "lg:col-span-2 lg:row-span-2",
       },
       {
         title: "প্রিমিয়াম লেটার ফিনিশ",
         category: "মেটাল ফিনিশ",
-        image: "/images/services/channel-letter/gallery-02.jpg",
+        image: "https://sunsignus.com/cdn/shop/files/55_f1fc5ad0-3975-4750-b30e-47da818f8f2c_1024x1024.jpg?v=1741338865",
         className: "",
       },
       {
         title: "ব্যাকলিট ব্র্যান্ড পরিচিতি",
         category: "হ্যালো-লিট লেটার",
-        image: "/images/services/channel-letter/gallery-03.jpg",
+        image: "https://neonwill.com/cdn/shop/files/front-back-lit-channel-letters-fr_3.jpg?v=1744879424&width=1024",
         className: "",
       },
       {
         title: "আধুনিক রিটেইল সাইনেজ",
         category: "রিটেইল সাইনেজ",
-        image: "/images/services/channel-letter/gallery-04.jpg",
+        image: "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
         className: "",
       },
       {
         title: "থ্রিডি অফিস সাইন",
         category: "কর্পোরেট সাইনেজ",
-        image: "/images/services/channel-letter/gallery-05.jpg",
+        image: "https://static.wixstatic.com/media/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ead029_ca8cc488167d459ba5a1565701f81da7~mv2.jpg",
         className: "lg:col-span-2",
       },
     ],
@@ -172,12 +172,14 @@ export default function ChannelLetterGallery() {
               transition={{ duration: 0.55, delay: (index % 3) * 0.1 }}
               className={`group relative overflow-hidden rounded-2xl bg-[var(--surface)] ${item.className}`}
             >
-              <Image
+              <img
                 src={item.image}
                 alt={item.title}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent transition-opacity duration-300 group-hover:from-black/90" />

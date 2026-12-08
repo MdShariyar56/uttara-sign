@@ -2,324 +2,338 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
 const LANGUAGE_STORAGE_KEY = "uttara-language";
 
 const content = {
   EN: {
-    eyebrow: "What We Offer",
-    headingLine1: "Explore Our",
-    headingHighlight: "Signage Services.",
+    eyebrow: "WHAT WE OFFER",
+    heading: "Signage Solutions for Every Business.",
     description:
-      "Discover signage solutions designed to bring your brand to life, improve visibility, and create a lasting impression.",
-    countNumber: "06",
-    countLabel: "Service Categories",
-    exploreLabel: "Explore Service",
+      "Explore our range of signage and branding solutions, designed to help businesses build a strong and recognizable identity.",
+    button: "Explore Service",
     services: [
       {
-        number: "01",
-        title: "3D & Channel Letter Signs",
+        title: "3D Channel Letters",
         description:
-          "Custom dimensional lettering designed to give your brand a bold and professional presence.",
-        image: "https://imglink.cc/cdn/Bya9fUH0Wq.jpg",
-        tag: "Dimensional Signage",
+          "Give your brand a distinctive dimensional appearance with custom 3D channel letter signage.",
+        image:
+          "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
         href: "/services/3d-channel-letter-signs",
+        tag: "01",
       },
       {
-        number: "02",
-        title: "LED & Illuminated Signs",
+        title: "LED Signage",
         description:
-          "Eye-catching illuminated signage that helps your business stand out during the day and night.",
-        image: "https://imglink.cc/cdn/aAB2qKentF.jpg",
-        tag: "Illuminated Signage",
+          "Create eye-catching illuminated signage that helps your business stand out day and night.",
+        image:
+          "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85",
         href: "/services/led-signage",
+        tag: "02",
       },
       {
-        number: "03",
-        title: "Outdoor & Indoor Signs",
+        title: "Acrylic Signage",
         description:
-          "Functional and attractive signage solutions for storefronts, offices, and commercial spaces.",
-        image: "https://imglink.cc/cdn/2Utpe6v_fA.jpg",
-        tag: "Commercial Signage",
-        href: "/services/shopfront-signage",
-      },
-      {
-        number: "04",
-        title: "Acrylic & Glass Signs",
-        description:
-          "Modern acrylic and glass signage with clean finishes for a refined brand presentation.",
-        image: "https://imglink.cc/cdn/CRSfAv0mBE.jpg",
-        tag: "Premium Finishing",
+          "Bring a clean and modern appearance to your brand with versatile acrylic sign solutions.",
+        image:
+          "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85",
         href: "/services/acrylic-signage",
+        tag: "03",
       },
       {
-        number: "05",
-        title: "Digital Printing & Graphics",
+        title: "Stainless Steel Letters",
         description:
-          "Creative printed graphics and visual displays for promotions, branding, and business communication.",
-        image: "https://imglink.cc/cdn/5aNKZbEzBS.jpg",
-        tag: "Print Solutions",
+          "Create a refined brand presence with elegant lettering and metallic finishes.",
+        image:
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
+        href: "/services/stainless-steel-letters",
+        tag: "04",
+      },
+      {
+        title: "ACP Branding",
+        description:
+          "Enhance building exteriors and commercial spaces with modern ACP branding solutions.",
+        image:
+          "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1000&q=85",
+        href: "/services/acp-branding",
+        tag: "05",
+      },
+      {
+        title: "Shopfront Signage",
+        description:
+          "Build a memorable storefront identity that makes your business easier to recognize.",
+        image:
+          "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85",
+        href: "/services/shopfront-signage",
+        tag: "06",
+      },
+      {
+        title: "Office & Reception Signs",
+        description:
+          "Give your workplace a professional identity with reception, office, and directional signs.",
+        image:
+          "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+        href: "/services/office-reception-signs",
+        tag: "07",
+      },
+      {
+        title: "Digital Printing & Banners",
+        description:
+          "Communicate your message through promotional graphics, banners, posters, and prints.",
+        image:
+          "https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=1000&q=85",
         href: "/services/digital-printing-banners",
+        tag: "08",
       },
       {
-        number: "06",
-        title: "Custom Signage Solutions",
+        title: "Pylon & Outdoor Signs",
         description:
-          "Made-to-order signage designed around your unique space, requirements, and brand identity.",
-        image: "https://imglink.cc/cdn/3hhbD97k4E.jpg",
-        tag: "Made For Your Brand",
+          "Improve outdoor visibility with freestanding signs and location-focused branding.",
+        image:
+          "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85",
         href: "/services/pylon-outdoor-signs",
+        tag: "09",
       },
     ],
   },
 
-  বাংলা: {
-    eyebrow: "আমাদের সেবাসমূহ",
-    headingLine1: "আমাদের সাইনেজ",
-    headingHighlight: "সেবাগুলো দেখুন।",
+  "বাংলা": {
+    eyebrow: "আমাদের সার্ভিস",
+    heading: "প্রতিটি ব্যবসার জন্য সাইনেজ সমাধান।",
     description:
-      "আপনার ব্র্যান্ডকে প্রাণবন্ত করে তুলতে, দৃশ্যমানতা বাড়াতে এবং দীর্ঘস্থায়ী ছাপ রাখতে তৈরি আমাদের সাইনেজ সলিউশনগুলো ঘুরে দেখুন।",
-    countNumber: "০৬",
-    countLabel: "সেবার ক্যাটাগরি",
-    exploreLabel: "বিস্তারিত দেখুন",
+      "আপনার ব্যবসার স্বতন্ত্র পরিচিতি ও ব্র্যান্ডিং আরও আকর্ষণীয় করে তুলতে আমাদের বিভিন্ন সাইনেজ ও ব্র্যান্ডিং সমাধান দেখুন।",
+    button: "বিস্তারিত দেখুন",
     services: [
       {
-        number: "০১",
-        title: "থ্রিডি ও চ্যানেল লেটার সাইনস",
+        title: "3D চ্যানেল লেটার",
         description:
-          "আপনার ব্র্যান্ডকে সাহসী ও প্রফেশনাল উপস্থিতি দিতে তৈরি কাস্টম ডাইমেনশনাল লেটারিং সাইন।",
-        image: "https://imglink.cc/cdn/Bya9fUH0Wq.jpg",
-        tag: "ডাইমেনশনাল সাইনেজ",
+          "কাস্টম 3D চ্যানেল লেটার সাইনেজের মাধ্যমে আপনার ব্র্যান্ডকে দিন আকর্ষণীয় ত্রিমাত্রিক পরিচিতি।",
+        image:
+          "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
         href: "/services/3d-channel-letter-signs",
+        tag: "01",
       },
       {
-        number: "০২",
-        title: "এলইডি ও আলোকিত সাইনস",
+        title: "LED সাইনেজ",
         description:
-          "চোখধাঁধানো আলোকিত সাইনেজ, যা দিন ও রাত—উভয় সময়েই আপনার ব্যবসাকে আলাদাভাবে ফুটিয়ে তোলে।",
-        image: "https://imglink.cc/cdn/aAB2qKentF.jpg",
-        tag: "ইলুমিনেটেড সাইনেজ",
+          "দিন ও রাত উভয় সময়ে আপনার ব্যবসাকে দৃশ্যমান করতে তৈরি করুন আকর্ষণীয় আলোকিত সাইনেজ।",
+        image:
+          "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85",
         href: "/services/led-signage",
+        tag: "02",
       },
       {
-        number: "০৩",
-        title: "আউটডোর ও ইনডোর সাইনস",
+        title: "অ্যাক্রিলিক সাইনেজ",
         description:
-          "শপফ্রন্ট, অফিস ও বাণিজ্যিক স্থানের জন্য কার্যকর এবং দৃষ্টিনন্দন সাইনেজ সলিউশন।",
-        image: "https://imglink.cc/cdn/2Utpe6v_fA.jpg",
-        tag: "কমার্শিয়াল সাইনেজ",
-        href: "/services/shopfront-signage",
-      },
-      {
-        number: "০৪",
-        title: "অ্যাক্রিলিক ও গ্লাস সাইনস",
-        description:
-          "মার্জিত ব্র্যান্ড উপস্থাপনার জন্য নিখুঁত ফিনিশিংযুক্ত আধুনিক অ্যাক্রিলিক ও গ্লাস সাইনেজ।",
-        image: "https://imglink.cc/cdn/CRSfAv0mBE.jpg",
-        tag: "প্রিমিয়াম ফিনিশিং",
+          "বিভিন্ন ধরনের অ্যাক্রিলিক সাইন সলিউশনের মাধ্যমে ব্র্যান্ডে আনুন আধুনিক ও পরিপাটি লুক।",
+        image:
+          "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85",
         href: "/services/acrylic-signage",
+        tag: "03",
       },
       {
-        number: "০৫",
-        title: "ডিজিটাল প্রিন্টিং ও গ্রাফিক্স",
+        title: "স্টেইনলেস স্টিল লেটার",
         description:
-          "প্রমোশন, ব্র্যান্ডিং ও ব্যবসায়িক যোগাযোগের জন্য সৃজনশীল প্রিন্টেড গ্রাফিক্স ও ভিজ্যুয়াল ডিসপ্লে।",
-        image: "https://imglink.cc/cdn/5aNKZbEzBS.jpg",
-        tag: "প্রিন্ট সলিউশন",
+          "মেটালিক ফিনিশ ও সুন্দর লেটারিংয়ের মাধ্যমে তৈরি করুন মার্জিত ব্র্যান্ড পরিচিতি।",
+        image:
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
+        href: "/services/stainless-steel-letters",
+        tag: "04",
+      },
+      {
+        title: "ACP ব্র্যান্ডিং",
+        description:
+          "আধুনিক ACP ব্র্যান্ডিংয়ের মাধ্যমে ভবনের বাইরের অংশ ও বাণিজ্যিক স্থানকে দিন নতুন রূপ।",
+        image:
+          "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1000&q=85",
+        href: "/services/acp-branding",
+        tag: "05",
+      },
+      {
+        title: "শপফ্রন্ট সাইনেজ",
+        description:
+          "আপনার ব্যবসার জন্য তৈরি করুন আকর্ষণীয় স্টোরফ্রন্ট পরিচিতি, যা সহজেই নজরে আসে।",
+        image:
+          "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85",
+        href: "/services/shopfront-signage",
+        tag: "06",
+      },
+      {
+        title: "অফিস ও রিসেপশন সাইন",
+        description:
+          "রিসেপশন, অফিস ও দিকনির্দেশক সাইনের মাধ্যমে কর্মস্থলে তৈরি করুন পেশাদার পরিচিতি।",
+        image:
+          "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+        href: "/services/office-reception-signs",
+        tag: "07",
+      },
+      {
+        title: "ডিজিটাল প্রিন্টিং ও ব্যানার",
+        description:
+          "ব্যানার, পোস্টার ও প্রমোশনাল গ্রাফিক্সের মাধ্যমে আপনার বার্তা পৌঁছে দিন সবার কাছে।",
+        image:
+          "https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=1000&q=85",
         href: "/services/digital-printing-banners",
+        tag: "08",
       },
       {
-        number: "০৬",
-        title: "কাস্টম সাইনেজ সলিউশন",
+        title: "পাইলন ও আউটডোর সাইন",
         description:
-          "আপনার নির্ধারিত জায়গা, চাহিদা ও ব্র্যান্ড পরিচয় অনুযায়ী বিশেষভাবে তৈরি মেড-টু-অর্ডার সাইনেজ।",
-        image: "https://imglink.cc/cdn/3hhbD97k4E.jpg",
-        tag: "আপনার ব্র্যান্ডের জন্য তৈরি",
+          "ফ্রিস্ট্যান্ডিং সাইন ও আউটডোর ব্র্যান্ডিংয়ের মাধ্যমে ব্যবসার দৃশ্যমানতা বাড়ান।",
+        image:
+          "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85",
         href: "/services/pylon-outdoor-signs",
+        tag: "09",
       },
     ],
   },
 };
 
 export default function ServiceCategories() {
-  const [lang, setLang] = useState("EN");
+  const [language, setLanguage] = useState("EN");
 
   useEffect(() => {
-    const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-
-    if (savedLang === "EN" || savedLang === "বাংলা") {
-      setLang(savedLang);
-    }
-
-    const handleLangChange = (event) => {
-      const nextLang = event?.detail;
-
-      if (nextLang === "EN" || nextLang === "বাংলা") {
-        setLang(nextLang);
-      }
+    const updateLanguage = () => {
+      const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      setLanguage(savedLanguage === "বাংলা" ? "বাংলা" : "EN");
     };
 
-    const handleStorageChange = (event) => {
-      if (
-        event.key === LANGUAGE_STORAGE_KEY &&
-        (event.newValue === "EN" || event.newValue === "বাংলা")
-      ) {
-        setLang(event.newValue);
-      }
-    };
+    updateLanguage();
 
-    window.addEventListener("uttara-language-change", handleLangChange);
-    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("uttara-language-change", updateLanguage);
+    window.addEventListener("storage", updateLanguage);
 
     return () => {
-      window.removeEventListener("uttara-language-change", handleLangChange);
-      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("uttara-language-change", updateLanguage);
+      window.removeEventListener("storage", updateLanguage);
     };
   }, []);
 
-  const t = content[lang] || content.EN;
+  const t = content[language];
 
   return (
     <section
       id="service-categories"
-      className="relative overflow-hidden py-20 sm:py-24 lg:py-32"
-      style={{
-        background: "var(--surface)",
-        color: "var(--foreground)",
-      }}
+      className="relative overflow-hidden bg-[var(--background)] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Section Heading */}
         <motion.div
-          key={`header-${lang}`}
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-14 flex flex-col justify-between gap-6 lg:mb-16 lg:flex-row lg:items-end"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="mb-12 max-w-2xl"
         >
-          <div className="max-w-2xl">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#E63946]" />
+          <div className="mb-5 flex items-center gap-3">
+            <span className="h-[2px] w-8 bg-[var(--brand)]" />
 
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#E63946]">
-                {t.eyebrow}
-              </span>
-            </div>
-
-            <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-4xl lg:text-[46px]">
-              {t.headingLine1}
-              <span className="mt-1.5 block text-[#E63946]">
-                {t.headingHighlight}
-              </span>
-            </h2>
-
-            <p
-              className="mt-5 max-w-xl text-sm leading-7 sm:text-base sm:leading-8"
-              style={{ color: "var(--muted)" }}
-            >
-              {t.description}
-            </p>
+            <span className="text-[10px] font-bold tracking-[0.2em] text-[var(--brand)] sm:text-[11px]">
+              {t.eyebrow}
+            </span>
           </div>
 
-          <div
-            className="hidden shrink-0 text-right lg:block"
-            style={{ color: "var(--muted)" }}
-          >
-            <p className="text-4xl font-extrabold text-[#E63946]">
-              {t.countNumber}
-            </p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-widest">
-              {t.countLabel}
-            </p>
-          </div>
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl">
+            {t.heading}
+          </h2>
+
+          <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-[15px]">
+            {t.description}
+          </p>
         </motion.div>
 
         {/* Service Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {t.services.map((service, index) => (
-            <motion.div
-              key={`${lang}-${service.number}`}
-              initial={{ opacity: 0, y: 35 }}
+            <motion.article
+              key={service.href}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.6,
-                delay: (index % 3) * 0.1,
-              }}
-              className="group"
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.55, delay: (index % 3) * 0.08 }}
+              className="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--brand)]/40 hover:shadow-xl"
             >
+              {/* Image */}
               <Link
                 href={service.href}
-                className="block h-full overflow-hidden rounded-3xl border transition-all duration-500 hover:-translate-y-2 hover:border-[#E63946]/50 hover:shadow-xl hover:shadow-black/[0.05]"
-                style={{
-                  background: "var(--background)",
-                  borderColor: "var(--border)",
-                }}
+                className="relative block h-[220px] overflow-hidden sm:h-[230px]"
               >
-                {/* Image */}
-                <div className="relative aspect-[5/3.5] overflow-hidden">
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.style.display = "none";
+                  }}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
 
-                  {/* Number */}
-                  <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-xs font-bold tracking-widest text-white backdrop-blur-md">
-                    {service.number}
-                  </span>
+                <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-black/25 px-3 py-1.5 text-[9px] font-bold tracking-wider text-white backdrop-blur-md">
+                  {service.tag}
+                </span>
 
-                  {/* Category Tag */}
-                  <span className="absolute bottom-5 left-5 rounded-full bg-white/90 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#1D1D1D]">
-                    {service.tag}
-                  </span>
-
-                  {/* Arrow */}
-                  <div className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1D1D1D] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#E63946] group-hover:text-white">
-                    <ArrowUpRight size={19} />
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 sm:p-7">
-                  <h3 className="text-lg font-bold leading-snug transition-colors duration-300 group-hover:text-[#E63946] sm:text-xl">
-                    {service.title}
-                  </h3>
-
-                  <p
-                    className="mt-3 text-sm leading-7"
-                    style={{ color: "var(--muted)" }}
-                  >
-                    {service.description}
-                  </p>
-
-                  <div
-                    className="mt-6 flex items-center justify-between border-t pt-5"
-                    style={{ borderColor: "var(--border)" }}
-                  >
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#E63946]">
-                      {t.exploreLabel}
-                    </span>
-
-                    <ArrowUpRight
-                      size={18}
-                      className="text-[#E63946] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                    />
-                  </div>
-                </div>
+                <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md transition-all duration-300 group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)]">
+                  <ArrowUpRight size={19} />
+                </span>
               </Link>
-            </motion.div>
+
+              {/* Content */}
+              <div className="p-6">
+                <h3 className="text-base font-bold text-[var(--foreground)] transition-colors duration-300 group-hover:text-[var(--brand)] sm:text-lg">
+                  {service.title}
+                </h3>
+
+                <p className="mt-3 min-h-[72px] text-xs leading-7 text-[var(--muted)] sm:text-sm">
+                  {service.description}
+                </p>
+
+                <div className="mt-5 border-t border-[var(--border)] pt-5">
+                  <Link
+                    href={service.href}
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[var(--foreground)] transition-colors duration-300 hover:text-[var(--brand)] sm:text-sm"
+                  >
+                    {t.button}
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    />
+                  </Link>
+                </div>
+              </div>
+            </motion.article>
           ))}
         </div>
+
+        {/* Bottom Note */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-12 flex flex-col gap-3 border-l-2 border-[var(--brand)] pl-5 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex items-center gap-3">
+            <Sparkles size={19} className="shrink-0 text-[var(--brand)]" />
+            <p className="text-sm font-semibold text-[var(--foreground)]">
+              {language === "EN"
+                ? "One place for your signage and branding needs."
+                : "আপনার সাইনেজ ও ব্র্যান্ডিংয়ের জন্য এক ঠিকানা।"}
+            </p>
+          </div>
+
+          <Link
+            href="/get-a-quote"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand)] transition-all hover:gap-3 sm:text-sm"
+          >
+            {language === "EN" ? "Request a Quote" : "কোটেশন অনুরোধ করুন"}
+            <ArrowUpRight size={16} />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

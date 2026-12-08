@@ -30,7 +30,7 @@ const content = {
         description:
           "Dimensional lettering for shops, showrooms and restaurants that want a distinctive brand presence.",
         image: "https://imglink.cc/cdn/Bya9fUH0Wq.jpg",
-        slug: "3d-channel-letters",
+        slug: "3d-channel-letter-signs",
         featured: true,
       },
       {

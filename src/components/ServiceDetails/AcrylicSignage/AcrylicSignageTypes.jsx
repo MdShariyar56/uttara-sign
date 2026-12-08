@@ -29,7 +29,7 @@ const content = {
           "Custom shapes and sizes",
           "Professional brand display",
         ],
-        image: "/images/services/acrylic-signage/3d-acrylic-letters.jpg",
+        image: "https://synesigns.co.uk/images/hero/hero-1-ccb7a3a0-a930-4fba-a2ce-36b9f4158278.png",
         label: "DIMENSIONAL DESIGN",
       },
       {
@@ -41,7 +41,7 @@ const content = {
           "Attractive visual presence",
           "Suitable for selected indoor and outdoor applications",
         ],
-        image: "/images/services/acrylic-signage/illuminated-acrylic.jpg",
+        image: "https://i.etsystatic.com/61126732/r/il/36a191/7616797609/il_794xN.7616797609_p2dy.jpg",
         label: "ILLUMINATED STYLE",
       },
       {
@@ -53,7 +53,7 @@ const content = {
           "Flexible graphic design",
           "Minimal and modern appearance",
         ],
-        image: "/images/services/acrylic-signage/flat-acrylic-sign.jpg",
+        image: "https://i.etsystatic.com/67602105/r/il/a7d6a2/8591248202/il_794xN.8591248202_al0j.jpg",
         label: "MINIMAL DESIGN",
       },
     ],
@@ -76,7 +76,7 @@ const content = {
           "পছন্দমতো আকার ও আকৃতি",
           "পেশাদার ব্র্যান্ড পরিচিতি",
         ],
-        image: "/images/services/acrylic-signage/3d-acrylic-letters.jpg",
+                image: "https://synesigns.co.uk/images/hero/hero-1-ccb7a3a0-a930-4fba-a2ce-36b9f4158278.png",
         label: "থ্রিডি ডিজাইন",
       },
       {
@@ -88,7 +88,7 @@ const content = {
           "আকর্ষণীয় ভিজ্যুয়াল উপস্থিতি",
           "নির্বাচিত ইনডোর ও আউটডোর ব্যবহারের উপযোগী",
         ],
-        image: "/images/services/acrylic-signage/illuminated-acrylic.jpg",
+        image: "https://i.etsystatic.com/61126732/r/il/36a191/7616797609/il_794xN.7616797609_p2dy.jpg",
         label: "আলোকিত ডিজাইন",
       },
       {
@@ -100,7 +100,7 @@ const content = {
           "নমনীয় গ্রাফিক ডিজাইন",
           "আধুনিক ও মিনিমাল লুক",
         ],
-        image: "/images/services/acrylic-signage/flat-acrylic-sign.jpg",
+        image: "https://i.etsystatic.com/67602105/r/il/a7d6a2/8591248202/il_794xN.8591248202_al0j.jpg",
         label: "মিনিমাল ডিজাইন",
       },
     ],

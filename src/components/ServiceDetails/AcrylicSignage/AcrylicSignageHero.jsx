@@ -182,7 +182,7 @@ export default function AcrylicSignageHero() {
 
             <div className="relative aspect-[4/4.2] overflow-hidden rounded-3xl bg-[var(--surface)] sm:aspect-[5/4.5]">
               <Image
-                src="/images/services/acrylic-signage-detail.jpg"
+                src="https://i.etsystatic.com/50245590/r/il/6cfc8e/8536447122/il_794xN.8536447122_7pz7.jpg"
                 alt="Modern custom acrylic signage"
                 fill
                 priority

@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Store,
@@ -29,7 +28,8 @@ const content = {
         title: "Retail & Storefronts",
         description:
           "Make your shop or retail outlet easier to recognize with distinctive dimensional signage.",
-        image: "/images/services/channel-letter/retail-storefront.jpg",
+        image:
+          "https://cdn.bannerbuzz.com/media/catalog/product/l/e/led-acrylic-letters-letters-lifestyle-image-albllnled02_1_us.jpg",
         icon: Store,
       },
       {
@@ -37,7 +37,8 @@ const content = {
         title: "Commercial Buildings",
         description:
           "Create a professional exterior identity for offices, business centers and commercial properties.",
-        image: "/images/services/channel-letter/commercial-building.jpg",
+        image:
+          "https://www.hilton.com/im/en/BJSWAWA/10748387/this-distinctive-hotel-is-in-the-heart-of-the-wangfujing-area.jpg?ch=2674&cw=4028&gravity=NorthWest&impolicy=crop&rh=510&rw=768&xposition=0&yposition=326",
         icon: Building2,
       },
       {
@@ -45,7 +46,8 @@ const content = {
         title: "Corporate Offices",
         description:
           "Bring your brand identity into reception areas, office entrances and professional environments.",
-        image: "/images/services/channel-letter/corporate-office.jpg",
+        image:
+          "https://buddhiprint.lk/images/portfolio_signage2_1772708216901.png",
         icon: BriefcaseBusiness,
       },
       {
@@ -53,7 +55,8 @@ const content = {
         title: "Shopping Centers",
         description:
           "Give individual brands and retail spaces a distinctive presence within busy shopping environments.",
-        image: "/images/services/channel-letter/shopping-center.jpg",
+        image:
+          "https://dg2csu64c0iba.cloudfront.net/locations/main_image/RqqxrMmIYLnNMhfXL4JeEwlR5cQ3NYeKSARUjqWJ.png",
         icon: ShoppingBag,
       },
       {
@@ -61,7 +64,8 @@ const content = {
         title: "Hotels & Hospitality",
         description:
           "Create a welcoming and recognizable identity for hotels, resorts and hospitality spaces.",
-        image: "/images/services/channel-letter/hotel.jpg",
+        image:
+          "https://static.wixstatic.com/media/a7d241_34b0ba6338114d548a0629e16e2b64fe~mv2_d_2200_1535_s_2.jpg/v1/fill/w_1547%2Ch_1080%2Cfp_0.50_0.50%2Cq_90/a7d241_34b0ba6338114d548a0629e16e2b64fe~mv2_d_2200_1535_s_2.jpg",
         icon: Hotel,
       },
       {
@@ -69,7 +73,8 @@ const content = {
         title: "Restaurants & Cafés",
         description:
           "Make your restaurant or café stand out with signage that reflects its brand personality.",
-        image: "/images/services/channel-letter/restaurant.jpg",
+        image:
+          "https://img.naisoh-kenchiku.com/work/17130/1408/1052/17130.jpg",
         icon: Utensils,
       },
     ],
@@ -91,7 +96,8 @@ const content = {
         title: "রিটেইল ও স্টোরফ্রন্ট",
         description:
           "আকর্ষণীয় থ্রিডি সাইনেজের মাধ্যমে আপনার দোকান বা শোরুমকে সহজে পরিচিত করে তুলুন।",
-        image: "/images/services/channel-letter/retail-storefront.jpg",
+        image:
+          "https://cdn.bannerbuzz.com/media/catalog/product/l/e/led-acrylic-letters-letters-lifestyle-image-albllnled02_1_us.jpg",
         icon: Store,
       },
       {
@@ -99,7 +105,8 @@ const content = {
         title: "কমার্শিয়াল বিল্ডিং",
         description:
           "অফিস, বিজনেস সেন্টার এবং বাণিজ্যিক ভবনের জন্য তৈরি করুন পেশাদার ভিজ্যুয়াল পরিচিতি।",
-        image: "/images/services/channel-letter/commercial-building.jpg",
+        image:
+          "https://www.hilton.com/im/en/BJSWAWA/10748387/this-distinctive-hotel-is-in-the-heart-of-the-wangfujing-area.jpg?ch=2674&cw=4028&gravity=NorthWest&impolicy=crop&rh=510&rw=768&xposition=0&yposition=326",
         icon: Building2,
       },
       {
@@ -107,7 +114,8 @@ const content = {
         title: "কর্পোরেট অফিস",
         description:
           "রিসেপশন, অফিসের প্রবেশপথ এবং কর্মক্ষেত্রে আপনার ব্র্যান্ড পরিচিতিকে তুলে ধরুন।",
-        image: "/images/services/channel-letter/corporate-office.jpg",
+        image:
+          "https://buddhiprint.lk/images/portfolio_signage2_1772708216901.png",
         icon: BriefcaseBusiness,
       },
       {
@@ -115,7 +123,8 @@ const content = {
         title: "শপিং সেন্টার",
         description:
           "ব্যস্ত শপিং পরিবেশে প্রতিটি ব্র্যান্ড ও রিটেইল স্পেসকে আলাদা পরিচিতি দিতে সাহায্য করে।",
-        image: "/images/services/channel-letter/shopping-center.jpg",
+        image:
+          "https://dg2csu64c0iba.cloudfront.net/locations/main_image/RqqxrMmIYLnNMhfXL4JeEwlR5cQ3NYeKSARUjqWJ.png",
         icon: ShoppingBag,
       },
       {
@@ -123,7 +132,8 @@ const content = {
         title: "হোটেল ও হসপিটালিটি",
         description:
           "হোটেল, রিসোর্ট এবং হসপিটালিটি স্পেসের জন্য তৈরি করুন আকর্ষণীয় ও পরিচিতিমূলক সাইনেজ।",
-        image: "/images/services/channel-letter/hotel.jpg",
+        image:
+          "https://static.wixstatic.com/media/a7d241_34b0ba6338114d548a0629e16e2b64fe~mv2_d_2200_1535_s_2.jpg/v1/fill/w_1547%2Ch_1080%2Cfp_0.50_0.50%2Cq_90/a7d241_34b0ba6338114d548a0629e16e2b64fe~mv2_d_2200_1535_s_2.jpg",
         icon: Hotel,
       },
       {
@@ -131,7 +141,8 @@ const content = {
         title: "রেস্টুরেন্ট ও ক্যাফে",
         description:
           "আপনার রেস্টুরেন্ট বা ক্যাফের ব্র্যান্ডের সঙ্গে মানানসই সাইনেজের মাধ্যমে আলাদা উপস্থিতি তৈরি করুন।",
-        image: "/images/services/channel-letter/restaurant.jpg",
+        image:
+          "https://img.naisoh-kenchiku.com/work/17130/1408/1052/17130.jpg",
         icon: Utensils,
       },
     ],
@@ -141,6 +152,72 @@ const content = {
     cta: "আপনার প্রজেক্ট নিয়ে কথা বলুন",
   },
 };
+
+function ApplicationCard({ item, index, explore }) {
+  const Icon = item.icon;
+  const [imageError, setImageError] = useState(false);
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.55,
+        delay: (index % 3) * 0.1,
+      }}
+      className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
+    >
+      {/* Image */}
+      <div className="relative h-64 overflow-hidden bg-gradient-to-br from-[var(--surface)] to-[var(--background)] sm:h-60">
+        {!imageError && (
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageError(true)}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+        )}
+
+        {/* Image overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/10 transition-opacity duration-300 group-hover:from-black/90" />
+
+        <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/25 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+          {item.number}
+        </span>
+
+        <div className="absolute bottom-5 left-5 flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md">
+            <Icon size={21} strokeWidth={1.7} />
+          </span>
+
+          <h3 className="text-xl font-bold text-white">
+            {item.title}
+          </h3>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="p-6">
+        <p className="text-sm leading-7 text-[var(--muted)]">
+          {item.description}
+        </p>
+
+        <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
+          <span className="text-xs font-semibold text-[var(--muted)]">
+            {explore}
+          </span>
+
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--foreground)] transition-all duration-300 group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)] group-hover:text-white">
+            <ArrowUpRight size={17} />
+          </span>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
 
 export default function ChannelLetterApplications() {
   const [lang, setLang] = useState("EN");
@@ -167,7 +244,6 @@ export default function ChannelLetterApplications() {
   return (
     <section className="relative overflow-hidden bg-[var(--background)] py-20 transition-colors duration-300 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
         {/* Section Heading */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -207,67 +283,14 @@ export default function ChannelLetterApplications() {
 
         {/* Application Cards */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {t.applications.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <motion.article
-                key={item.number}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.55,
-                  delay: (index % 3) * 0.1,
-                }}
-                className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
-              >
-                {/* Image */}
-                <div className="relative h-64 overflow-hidden sm:h-60">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/10" />
-
-                  <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
-                    {item.number}
-                  </span>
-
-                  <div className="absolute bottom-5 left-5 flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md">
-                      <Icon size={21} strokeWidth={1.7} />
-                    </span>
-
-                    <h3 className="text-xl font-bold text-white">
-                      {item.title}
-                    </h3>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <p className="text-sm leading-7 text-[var(--muted)]">
-                    {item.description}
-                  </p>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
-                    <span className="text-xs font-semibold text-[var(--muted)]">
-                      {t.explore}
-                    </span>
-
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--foreground)] transition-all duration-300 group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)] group-hover:text-white">
-                      <ArrowUpRight size={17} />
-                    </span>
-                  </div>
-                </div>
-              </motion.article>
-            );
-          })}
+          {t.applications.map((item, index) => (
+            <ApplicationCard
+              key={item.number}
+              item={item}
+              index={index}
+              explore={t.explore}
+            />
+          ))}
         </div>
 
         {/* Bottom Note */}
@@ -295,7 +318,6 @@ export default function ChannelLetterApplications() {
             <ArrowUpRight size={18} />
           </a>
         </motion.div>
-
       </div>
     </section>
   );
